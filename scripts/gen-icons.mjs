@@ -144,8 +144,41 @@ function encodePNG(size, rgba) {
 
 // --- containers ----------------------------------------------------------
 
-function writeICO(sizes, getPng) {
-  const images = sizes.map((size) => getPng(size))
+// Windows .ico stores each size as a BITMAPINFOHEADER + bottom-up BGRA
+// pixels (+ AND mask). Electron-builder's resedit cannot parse PNG-compressed
+// entries, so DIB images are required for the .ico.
+function dibFor(size, rgba) {
+  const stride = size * 4
+  const header = Buffer.alloc(40)
+  header.writeUInt32LE(40, 0) // biSize
+  header.writeInt32LE(size, 4) // biWidth
+  header.writeInt32LE(size * 2, 8) // biHeight (XOR + AND planes)
+  header.writeUInt16LE(1, 12) // biPlanes
+  header.writeUInt16LE(32, 14) // biBitCount
+  header.writeUInt32LE(0, 16) // biCompression = BI_RGB
+  header.writeUInt32LE(stride * size, 20) // biSizeImage
+
+  const pixels = Buffer.alloc(stride * size)
+  for (let y = 0; y < size; y++) {
+    const srcStart = (size - 1 - y) * stride
+    const dstStart = y * stride
+    for (let x = 0; x < size; x++) {
+      const src = srcStart + x * 4
+      const dst = dstStart + x * 4
+      pixels[dst] = rgba[src + 2] // B
+      pixels[dst + 1] = rgba[src + 1] // G
+      pixels[dst + 2] = rgba[src] // R
+      pixels[dst + 3] = rgba[src + 3] // A
+    }
+  }
+
+  const maskRowBytes = Math.ceil(size / 32) * 4
+  const andMask = Buffer.alloc(maskRowBytes * size)
+  return Buffer.concat([header, pixels, andMask])
+}
+
+function writeICO(sizes, getRgba) {
+  const images = sizes.map((size) => dibFor(size, getRgba(size)))
   const header = Buffer.alloc(6)
   header.writeUInt16LE(0, 0)
   header.writeUInt16LE(1, 2)
@@ -153,21 +186,19 @@ function writeICO(sizes, getPng) {
 
   const entries = []
   let offset = 6 + 16 * images.length
-  const parts = [header]
-  images.forEach((png, index) => {
-    const size = sizes[index]
+  for (let i = 0; i < images.length; i++) {
+    const size = sizes[i]
     const entry = Buffer.alloc(16)
     entry[0] = size >= 256 ? 0 : size
     entry[1] = size >= 256 ? 0 : size
     entry.writeUInt16LE(1, 4)
     entry.writeUInt16LE(32, 6)
-    entry.writeUInt32LE(png.length, 8)
+    entry.writeUInt32LE(images[i].length, 8)
     entry.writeUInt32LE(offset, 12)
     entries.push(entry)
-    parts.push(entry, png)
-    offset += png.length
-  })
-  return Buffer.concat(parts)
+    offset += images[i].length
+  }
+  return Buffer.concat([header, ...entries, ...images])
 }
 
 function writeICNS(sizes, getPng) {
@@ -194,7 +225,7 @@ const sizes = [16, 24, 32, 48, 64, 128, 256, 512]
 const pngBySize = new Map(sizes.map((size) => [size, encodePNG(size, rasterize(size))]))
 
 writeFileSync(join(resourcesDir, 'icon.png'), pngBySize.get(512))
-writeFileSync(join(resourcesDir, 'icon.ico'), writeICO([16, 24, 32, 48, 64, 128, 256], (size) => pngBySize.get(size)))
+writeFileSync(join(resourcesDir, 'icon.ico'), writeICO([16, 24, 32, 48, 64, 128, 256], (size) => rasterize(size)))
 writeFileSync(join(resourcesDir, 'icon.icns'), writeICNS([16, 32, 64, 128, 256, 512], (size) => pngBySize.get(size)))
 
 console.log('Wrote resources/icon.png, icon.ico, icon.icns')
