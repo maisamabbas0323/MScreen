@@ -1,0 +1,135 @@
+:root {
+  /* Radii */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 20px;
+  --radius-toolbar: 20px;
+  --radius-pill: 999px;
+
+  /* Type — one family, kept consistent across the whole app */
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', 'Cascadia Code', 'Consolas', 'Liberation Mono', monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 19px;
+  --text-2xl: 25px;
+  --text-3xl: 32px;
+
+  /* Spacing — 4px base scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Motion */
+  --speed-fast: 100ms;
+  --speed: 150ms;
+  --speed-slow: 240ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --titlebar-height: 44px;
+  --nav-rail-width: 64px;
+}
+
+:root[data-theme='dark'] {
+  /* Layered blacks */
+  --bg: #080808;
+  --bg-soft: #101010;
+  --surface: #151515;
+  --surface-2: #1a1a1a;
+  --surface-hover: #212121;
+  --surface-active: #242424;
+
+  --toolbar: #131316;
+  --overlay: rgba(8, 8, 8, 0.72);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #f4f4f4;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6d6d6d;
+
+  --accent: #5f7cff;
+  --accent-hover: #718dff;
+  --accent-press: #4d6bf5;
+  --accent-soft: rgba(95, 124, 255, 0.14);
+  --accent-contrast: #0b0b0e;
+
+  --record: #ff453a;
+  --record-hover: #ff5f55;
+  --record-soft: rgba(255, 69, 58, 0.14);
+
+  --danger: #ff453a;
+  --danger-hover: #ff5f55;
+  --danger-soft: rgba(255, 69, 58, 0.13);
+  --success: #32d74b;
+  --warning: #ffd60a;
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-modal: 0 10px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-toolbar: 0 18px 60px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.28);
+
+  --scrollbar: #2a2a2a;
+  --skeleton: #161616;
+  --tooltip-bg: #242424;
+  --tooltip-text: #f4f4f4;
+  --ring: rgba(95, 124, 255, 0.45);
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f6f3;
+  --bg-soft: #efefec;
+  --surface: #ffffff;
+  --surface-2: #fafaf7;
+  --surface-hover: #efefeb;
+  --surface-active: #e5e5e0;
+
+  --toolbar: #ffffff;
+  --overlay: rgba(28, 28, 32, 0.42);
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+
+  --text: #1b1b1e;
+  --text-secondary: #5c5c62;
+  --text-muted: #8b8b91;
+
+  --accent: #3d5bff;
+  --accent-hover: #2f4ef0;
+  --accent-press: #2844d8;
+  --accent-soft: rgba(61, 91, 255, 0.1);
+  --accent-contrast: #ffffff;
+
+  --record: #e6302b;
+  --record-hover: #d62a25;
+  --record-soft: rgba(230, 48, 43, 0.1);
+
+  --danger: #e6302b;
+  --danger-hover: #d62a25;
+  --danger-soft: rgba(230, 48, 43, 0.1);
+  --success: #1f9d3a;
+  --warning: #a88400;
+
+  --shadow-soft: 0 1px 2px rgba(16, 16, 18, 0.05), 0 8px 24px rgba(16, 16, 18, 0.07);
+  --shadow-modal: 0 12px 44px rgba(16, 16, 18, 0.16), 0 0 0 1px rgba(16, 16, 18, 0.04);
+  --shadow-toolbar: 0 18px 50px rgba(16, 16, 18, 0.18), 0 4px 14px rgba(16, 16, 18, 0.1);
+
+  --scrollbar: #c9c9c2;
+  --skeleton: #e8e8e3;
+  --tooltip-bg: #2a2a2e;
+  --tooltip-text: #f4f4f2;
+  --ring: rgba(61, 91, 255, 0.35);
+}
